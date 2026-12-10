@@ -1,0 +1,7 @@
+newmtl wall_stone_2m
+Kd 1.000000 1.000000 1.000000
+Ks 0.050000 0.050000 0.050000
+Ns 10
+d 1.0
+illum 2
+map_Kd ../floor_stone_2m/floor_stone_2m_base_color.png

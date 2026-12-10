@@ -4,7 +4,7 @@
 
 ## ゲームと制作の目的
 
-CueEngineの機能検証用に、見下ろし視点の小規模な3Dダンジョン探索ゲームを作る。プレイヤーは拠点で装備と道具を買い、地下遺構を探索して、回収した部品を持ち帰る。Egobooの低いポリゴン密度や手作り感を雰囲気の参考にする。登場人物、形状、模様、アイコン、マップ、音はこのゲーム用に選定・制作する。
+CueEngineで、見下ろし視点の3Dダンジョン探索ゲームを作る。プレイヤーは拠点で装備と道具を買い、地下遺構を探索して、回収した部品を持ち帰る。現在はタイトルから青銅の保管庫へ進み、踏破後の記録を引き継いで下層保管庫を攻略する。Egobooの低いポリゴン密度や手作り感を雰囲気の参考にする。登場人物、形状、模様、アイコン、マップ、音はこのゲーム用に選定・制作する。
 
 最初の制作目標は、主人公1体、敵1種、武器・盾各1点、組み替え可能な背景部品で構成する1部屋。CueEditorで部屋を組み、同じ敵や小物を何度も配置できる素材を優先する。 [画風の参考](https://egoboo.sourceforge.net/about.html)
 
@@ -32,7 +32,24 @@ CueEngineの機能検証用に、見下ろし視点の小規模な3Dダンジョ
 | 次 | 拠点の小物 | 店のカウンター、商品棚、修理対象の装置。最初の店主は主人公とは別の配色と輪郭で識別できる簡単なモデルでよい。 |
 | 次 | UI用画像 | 武器、盾、回復薬、回収部品、通貨のアイコン。透過PNGでそろえ、日本語・英語の名前や説明はゲームのデータ側で載せる。 |
 | 次 | エフェクト用画像 | 攻撃軌跡と命中用に、背景が透過した簡素な画像を各1点。形と発光色が暗い背景でも判別できるようにする。 |
-| 次 | 音源 | 探索BGMのループ1曲。短い効果音は足音、武器を振る音、命中、拾得、扉の開閉、購入を各1種。ユーザーが用意する。 |
+| 次 | 音源 | アセット制作チャットでフリー素材を探す。探索BGMと拾得SEの候補を先に揃える。タイトル、下層保管庫、戦闘、探索・クリア用の候補は下記の順で探す。 |
+
+## フリー音源の調達
+
+現行のDungeonは両保管庫で探索BGMを再生し、拾得時にSEを鳴らす。この2点から差し替えられるよう、最初に用途ごとに候補を1〜2点挙げる。タイトル専用曲、下層専用曲、追加SEは候補を整理して、ゲーム側で接続するタイミングに合わせて採用する。
+
+| 優先 | 用途と聞こえ方 | 採用時の相対パス |
+|---|---|---|
+| 先 | 探索BGM。青銅・下層で共用できる、落ち着いた石造遺跡の曲。早いリズムや強い打楽器を控え、SEが聞き取れるもの。 | `Audio/Music/dungeon_explore_loop.ogg` |
+| 先 | 拾得SE。歯車と回復薬で共用できる、短く明瞭な音。 | `Audio/SFX/item_pickup_01.wav` |
+| 次 | タイトルBGMと下層専用BGM。タイトルは静かな導入、下層は探索曲より緊張感があるもの。 | `Audio/Music/dungeon_title_loop.ogg`、`Audio/Music/lower_vault_loop.ogg` |
+| 次 | 戦闘SE。空振り、命中、プレイヤー被弾が聞き分けられる短い音。 | `Audio/SFX/sword_swing_01.wav`、`Audio/SFX/sword_hit_01.wav`、`Audio/SFX/player_hurt_01.wav` |
+| 次 | 探索・進行SE。石床の足音、木の扉の開閉、購入、保管庫踏破。 | `Audio/SFX/footstep_stone_01.wav`、`Audio/SFX/door_wood_open_01.wav`、`Audio/SFX/door_wood_close_01.wav`、`Audio/SFX/shop_purchase_01.wav`、`Audio/SFX/vault_clear_01.wav` |
+
+- 素材ごとの配布元と利用条件を確認し、無償で取得でき、公開される `DungeonAssets` への音源ファイルの再配布、ゲームへの同梱、変換・音量調整・ループ編集が可能なものを選ぶ。再配布の条件が不明な素材や、ゲーム内の利用に限られる素材は採用候補から外す。
+- CC0を優先し、CC BY 4.0は指定されたクレジット、ライセンスへのリンク、加工の記録を同梱できる場合に候補に含める。 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.ja) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
+- 候補報告には用途、曲・音の名前、作者、個別素材ページのURL、ライセンスとその根拠、再配布・改変の可否、必要なクレジットを記載する。採用した素材は `ASSETS.md` に追加し、表記と加工内容を `Licenses/provenance.md` に追記する。
+- BGMはOgg Vorbis（`.ogg`）、短いSEはPCM（`.wav`）で納品する。BGMはループのつなぎ目、SEは頭の無音、音割れ、同用途での音量差を確認する。
 
 ## サイズと組み立て
 
@@ -68,7 +85,7 @@ CueEngineの機能検証用に、見下ろし視点の小規模な3Dダンジョ
 | 主人公のTripo出力と編集用原本 | `Authoring/Characters/player/player_tripo.glb` と `Authoring/Characters/player/player.blend` |
 | 武器と盾 | `Models/Equipment/short_sword/short_sword.obj` と `Models/Equipment/wooden_shield/wooden_shield.obj` |
 | UIとエフェクト | `UI/Icons/item_health_potion.png` と `Effects/hit_spark.png` |
-| ユーザーから受け取る音源 | `Audio/Music/dungeon_explore_loop.ogg` と `Audio/SFX/footstep_stone_01.wav` など |
+| 採用したフリー音源 | `Audio/Music/` と `Audio/SFX/`。各ファイル名は「フリー音源の調達」を参照。 |
 | 素材一覧とライセンス表記 | `ASSETS.md` と `Licenses/` |
 
 - アセット名は小文字の半角英数字と `_` で付ける。用途と種類が分かる名前を選び、同じアセットのフォルダ名とモデル名を揃える。画像の用途は `_base_color` のように末尾で表す。通常の更新は同じパスで行い、版はGitで管理する。

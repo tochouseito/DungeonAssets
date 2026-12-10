@@ -1,6 +1,6 @@
 # Dungeon 素材一覧
 
-2026-12-09 制作。制作仕様は [ASSET_BRIEF.md](ASSET_BRIEF.md)、出典と利用条件は [制作記録](Licenses/provenance.md) を参照。
+2026-12-10 更新。制作仕様は [ASSET_BRIEF.md](ASSET_BRIEF.md)、出典と利用条件は [制作記録](Licenses/provenance.md) を参照。
 
 [採用した見本](Authoring/Concepts/visual_target.png) · [納品したモデルと画像のプレビュー](Authoring/Concepts/asset_preview.png) · [石床の2×2配置](Authoring/Concepts/floor_stone_2m_2x2.png)
 
@@ -23,7 +23,7 @@
 | 回収する真鍮色の歯車 | [salvage_gear.obj](Models/Pickups/salvage_gear/salvage_gear.obj) | [.blend](Authoring/Pickups/salvage_gear/salvage_gear.blend) | 0.265 × 0.056 × 0.265 | 432 |
 | 四方の刻印が入った通貨 | [vault_coin.obj](Models/Pickups/vault_coin/vault_coin.obj) | [.blend](Authoring/Pickups/vault_coin/vault_coin.blend) | 0.145 × 0.145 × 0.019 | 100 |
 
-床の専用画像は [floor_stone_2m_base_color.png](Models/Environment/Dungeon/floor_stone_2m/floor_stone_2m_base_color.png)、その他11モデルは [共用の色見本テクスチャ](Textures/Shared/dungeon_items_base_color.png) を使用。どちらも64×64のRGB画像。元テクスチャは各 .blend にも同梱している。
+床の専用画像は [floor_stone_2m_base_color.png](Models/Environment/Dungeon/floor_stone_2m/floor_stone_2m_base_color.png)、初回納品の小物・装備など11モデルと木扉は [共用の色見本テクスチャ](Textures/Shared/dungeon_items_base_color.png) を使用。どちらも64×64のRGB画像。元テクスチャは各 .blend にも同梱している。
 
 ### 配置と装備
 
@@ -47,9 +47,48 @@
 | 剣の軌跡 | [attack_trail](Effects/attack_trail.png) | 本作用に図形から描画。64×64・透過、PNGが原本 |
 | 命中の火花 | [hit_spark](Effects/hit_spark.png) | 本作用に図形から描画。64×64・透過、PNGが原本 |
 
-## 取り込み結果と残る確認
+## 初回納品の取り込み結果
 
 - CueEditor と同じ現行ソースの `import_obj_model` をローカルでビルドし、一時プロジェクトの `Assets/Content/Shared` 配下から全12モデルを取り込んだ。AssetCatalog からメッシュ・マテリアル・テクスチャを解決し、再取り込みで12組の .cuemodel／.cuemat と2個の .cuemeta がバイト単位で一致した。納品物にはこの出力を含む。
 - Blender で全OBJを再読み込みし、メッシュ・UV・テクスチャ・三角形数と寸法を確認。全 .blend は再オープンし、同梱した画像を確認した。
-- ゲーム側で、床を2×2に並べて実際のカメラ距離・照明・フィルタで目地を確認する。直線壁・入口枠・蝶番原点の扉は指示書の床検収後に追加する。
-- 人物3体は画像資料まで。主人公のデザインは採用済み。Tripo出力、Blenderでの人物調整、装備の手合わせ、リグ・クリップ・命中フレームは未納。音源は指示書に従いユーザー支給。
+
+## 2つの保管庫に追加した静的モデル
+
+[納品モデルを並べた見下ろしプレビュー](Authoring/Concepts/vault_static_preview.png)。人物は参考画像をもとにBlenderで造形した静的メッシュ。各OBJと同じ場所に MTL、.cuemodel、.cuemat がある。
+
+| 用途 | 取り込み用 | 編集用 | 幅 × 奥行 × 高さ（m） | 三角形 |
+| --- | --- | --- | --- | ---: |
+| 主人公。フードと赤茶のケープ、別持ちの剣・盾 | [player.obj](Models/Characters/player/player.obj) | [.blend](Authoring/Characters/player/player.blend) | 0.876 × 0.419 × 1.699 | 4,338 |
+| 両保管庫に複数配置する番兵 | [cave_guard.obj](Models/Characters/cave_guard/cave_guard.obj) | [.blend](Authoring/Characters/cave_guard/cave_guard.blend) | 1.687 × 0.584 × 1.712 | 3,696 |
+| 2 mグリッドの直線壁 | [wall_stone_2m.obj](Models/Environment/Dungeon/wall_stone_2m/wall_stone_2m.obj) | [.blend](Authoring/Environment/Dungeon/wall_stone_2m/wall_stone_2m.blend) | 2.00 × 0.20 × 2.40 | 968 |
+| 入口枠。開口は幅1.20 m、高さ2.00 m | [door_frame_stone.obj](Models/Environment/Dungeon/door_frame_stone/door_frame_stone.obj) | [.blend](Authoring/Environment/Dungeon/door_frame_stone/door_frame_stone.blend) | 2.00 × 0.20 × 2.40 | 880 |
+| 右蝶番の木扉 | [door_wood.obj](Models/Environment/Dungeon/door_wood/door_wood.obj) | [.blend](Authoring/Environment/Dungeon/door_wood/door_wood.blend) | 1.16 × 0.12 × 1.96 | 1,136 |
+
+- 主人公と番兵は足元中央が原点。個体ごとの128×128ベースカラーを使用する。主人公の右手・左手にある `grip_R` と `grip_L` は編集用の装備位置マーカー。OBJローカル座標（m）は右手 (−0.373, 0.747, +0.088)、左手 (+0.373, 0.747, +0.088)。既存の片手剣と丸盾を別メッシュで装備できる。
+- 壁と枠は接地面中央が原点。壁のピッチは2 m、枠の開口は1.20 × 2.00 m。床の石テクスチャを共有する。扉は現行の共通色テクスチャを使い、原点を蝶番に置いた。枠中心を基準に扉の原点を CueEngine 座標 (+0.562, +0.020, +0.120) m に置く。Y軸回転0°で閉、+90°で開。全開時の通行幅は1.144 m以上。
+
+## ゲーム用音源
+
+各音源と同じディレクトリにある .cuesound に Asset ID と再生範囲を記録した。BGMは44.1 kHzステレオの Ogg Vorbis。表のフレーム範囲は開始を含み、終端を含まない。SEは44.1 kHz・16-bit・モノラルのPCM WAV。作者・個別配布ページ・編集元・加工は [出典と利用条件](Licenses/provenance.md) を参照。
+
+| 用途 | 配置ファイル | ループ区間または長さ |
+| --- | --- | ---: |
+| 探索・両保管庫共用 | [dungeon_explore_loop.ogg](Audio/Music/dungeon_explore_loop.ogg) | 0〜677,376（全曲） |
+| タイトル | [dungeon_title_loop.ogg](Audio/Music/dungeon_title_loop.ogg) | 0〜5,927,040（全曲） |
+| 下層保管庫 | [lower_vault_loop.ogg](Audio/Music/lower_vault_loop.ogg) | 0〜6,010,565（全曲） |
+| 歯車・回復薬の拾得 | [item_pickup_01.wav](Audio/SFX/item_pickup_01.wav) | 0.171秒 |
+| 剣の空振り | [sword_swing_01.wav](Audio/SFX/sword_swing_01.wav) | 0.140秒 |
+| 剣の命中 | [sword_hit_01.wav](Audio/SFX/sword_hit_01.wav) | 0.240秒 |
+| プレイヤー被弾 | [player_hurt_01.wav](Audio/SFX/player_hurt_01.wav) | 0.264秒 |
+| 石床の足音 | [footstep_stone_01.wav](Audio/SFX/footstep_stone_01.wav) | 0.369秒 |
+| 木扉を開く | [door_wood_open_01.wav](Audio/SFX/door_wood_open_01.wav) | 0.670秒 |
+| 木扉を閉じる | [door_wood_close_01.wav](Audio/SFX/door_wood_close_01.wav) | 0.863秒 |
+| 購入 | [shop_purchase_01.wav](Audio/SFX/shop_purchase_01.wav) | 0.713秒 |
+| 保管庫踏破 | [vault_clear_01.wav](Audio/SFX/vault_clear_01.wav) | 0.492秒 |
+
+## 検証とゲームへの接続
+
+- 今回の5モデルを含む17モデルを一時プロジェクトで取り込み、マテリアル・テクスチャまで解決した。2回の取り込み後に関連データ38ファイルが一致し、初回納品の26ファイルもバイト単位で一致した。Blenderで閉扉から全開まで1°刻みで枠との干渉がないことを確認した。
+- CueEngineの音源インポーターとAssetCatalogで12音源を登録・再読込し、再取り込みでIDを維持した。WAVはデコード形式を確認し、Vorbisは各曲を最後までデコードしてループ折返し後のPCMを確認した。
+- 現行ゲームの探索BGMと拾得SEは検証用のIDを参照している。ゲーム側の接続時は `dungeon_explore_loop.cuesound`（`b79adfcd-0bc2-4eea-803c-ccf27259f8a5`）と `item_pickup_01.cuesound`（`8c65bacb-481b-4774-858a-b61a757a0bdf`）を使用する。モデルのシーン配置、ゲーム内の音量・ループの試聴、床の目地の最終検収はゲーム側で行う。
+- 人物のリグ・アニメーション、追加エフェクトは後工程。店主は参考画像まで。
